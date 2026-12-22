@@ -112,7 +112,7 @@ object SupabaseAuth {
      * reported as nothing at all. Unknown cases keep the server's own message
      * and add the status code, so a screenshot is enough to diagnose it.
      */
-    private fun errorMessage(code: Int, body: String?): String? {
+    internal fun errorMessage(code: Int, body: String?): String? {
         val raw = if (body.isNullOrBlank()) null else try {
             val obj = JSONObject(body)
             obj.optString("msg", "").takeIf { it.isNotBlank() }
@@ -163,7 +163,7 @@ object SupabaseAuth {
      * which is also what happens when email confirmation is still ON:
      * the user exists, but no tokens are issued until they confirm.
      */
-    private fun sessionFrom(body: String?): AuthResult? {
+    internal fun sessionFrom(body: String?): AuthResult? {
         if (body.isNullOrBlank()) {
             lastError = "Empty response from Supabase Auth"
             return null

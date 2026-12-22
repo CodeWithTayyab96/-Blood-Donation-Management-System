@@ -129,11 +129,6 @@
         <item name="android:textColor">@color/on_surface</item>
     </style>
 
-    <style name="TextAppearance.Blood.Body" parent="TextAppearance.MaterialComponents.Body1">
-        <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/on_surface</item>
-    </style>
-
     <style name="TextAppearance.Blood.Secondary" parent="TextAppearance.MaterialComponents.Body2">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/text_secondary</item>
@@ -152,13 +147,4 @@
         <item name="android:textColor">@color/on_surface</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
-
-    <style name="TextAppearance.Blood.Pill" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.01</item>
-    </style>
-
-    <!-- Kept name from the v1.20 styles: the default button style. -->
-    <style name="Widget.Blood.Button" parent="Widget.Blood.Button.Primary" />
 </resources>

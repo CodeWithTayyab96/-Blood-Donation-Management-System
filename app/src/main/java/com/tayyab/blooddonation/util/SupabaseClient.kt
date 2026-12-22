@@ -192,7 +192,7 @@ object SupabaseClient {
      * screenshot worth sending. Nothing here is secret — it is a message the
      * server chose to send to the client.
      */
-    private fun serverReason(body: String?): String? {
+    internal fun serverReason(body: String?): String? {
         if (body.isNullOrBlank()) return null
         val text = try {
             val obj = JSONObject(body)
