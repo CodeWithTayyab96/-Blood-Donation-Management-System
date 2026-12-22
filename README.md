@@ -71,6 +71,20 @@ refreshes from Supabase in the background. Writes go online first and then
 into SQLite; if there is no connection, the change still saves on the phone
 and the app says so.
 
+### Accounts and passwords
+
+Sign-in uses Supabase Auth (email and password). When the app cannot reach
+Supabase because there is no internet connection — or the build has no
+Supabase configuration — it falls back to a local account row on the phone,
+checked against a password hash. The hash is `PBKDF2WithHmacSHA256`, 200,000
+iterations, 256 bits, with a random 16-byte salt, stored as
+`pbkdf2$<iterations>$<salt hex>$<hash hex>`. Older releases stored a single
+round of salted SHA-256; those hashes cannot be verified, so affected accounts
+sign in online once, which rewrites the hash in the current format. Session
+tokens are kept in EncryptedSharedPreferences keyed by the Android Keystore
+(falling back to app-private plain preferences only when the Keystore is
+unusable).
+
 ## Getting started
 
 1. Open the project in **Android Studio** (Hedgehog or newer).

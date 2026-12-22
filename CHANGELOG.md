@@ -101,7 +101,7 @@ versionCode 19. Fixes from the Phase 1-3 review (see review 2026-11-07):
 versionCode 18. Phase 3: blood camps, appointment slots, donor verification,
 stock forecasting and offline emergency mode. Local `DB_VERSION` 9 → 10 (six new
 tables, additive); new Supabase migration `supabase_phase3_migration.sql` with
-matching rollback. Build and 184 unit tests pass.
+matching rollback. Build and 178 unit tests pass.
 
 ### Blood camps
 
