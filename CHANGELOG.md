@@ -3,6 +3,16 @@
 Notable changes to the Blood Donation Management System. Versions follow the
 `versionName` in `app/build.gradle.kts`.
 
+## 1.29 — 2026-12-22
+
+versionCode 30. Bug fixes and hardening:
+
+- Appointment slot booking now runs the duplicate and capacity checks, the insert and the booked count in one transaction, and a failed insert no longer increments booked.
+- The push-notify webhook secret check now uses a constant-time comparison.
+- Android lint was added to CI, and the API 27 navigation bar theme attribute was fixed for Android 8.0 (API 26) devices.
+- The missing Urdu translations were completed, and the documentation on account password hashing was corrected.
+- Unit tests were added for Phase 3 data parsing and appointment booking rules; 201 tests in total.
+
 ## 1.28 — 2026-11-23
 
 versionCode 29. Two small fixes. The Add Camp form now accepts dates typed with slashes (2026/11/26): the date is converted to dashes before it is parsed, so the form no longer rejects a valid date. And every user can now check for updates from Settings: an App updates card was added there, because the only Check for Updates button lived on the manager dashboard, which ordinary users never see.
