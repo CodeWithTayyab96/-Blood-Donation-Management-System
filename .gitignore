@@ -14,3 +14,8 @@ keystore.properties
 app/release.keystore
 # Kotlin daemon logs - local build artifacts, never commit.
 /.kotlin/
+
+# Local tool state and downloaded source archives - never commit.
+/.freebuff/
+/.workbuddy-ai/
+/*.zip
