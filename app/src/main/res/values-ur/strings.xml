@@ -253,6 +253,7 @@
     <string name="slot_book_ok">سلیٹ بک ہو گیا۔</string>
     <string name="slot_book_full">معاف کیجیے، یہ سلیٹ بھر چکی ہے۔</string>
     <string name="slot_book_dup">آپ اس سلیٹ پر پہلے ہی بک کر چکے ہیں۔</string>
+    <string name="slot_book_failed">بکنگ اس فون پر محفوظ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔</string>
 
     <!-- Phase 3: donor verification -->
     <string name="title_verify">ڈونر کی تصدیق</string>

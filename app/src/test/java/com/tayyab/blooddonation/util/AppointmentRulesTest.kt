@@ -51,4 +51,15 @@ class AppointmentRulesTest {
         assertSame(AppointmentRules.BookResult.Duplicate,
             AppointmentRules.evaluate(capacity = 3, booked = 4, alreadyBooked = true))
     }
+
+    @Test
+    fun `a real inserted row id maps to Ok`() {
+        assertSame(AppointmentRules.BookResult.Ok, AppointmentRules.resultForInsert(1))
+        assertSame(AppointmentRules.BookResult.Ok, AppointmentRules.resultForInsert(42))
+    }
+
+    @Test
+    fun `an insert that returned -1 maps to Failed`() {
+        assertSame(AppointmentRules.BookResult.Failed, AppointmentRules.resultForInsert(-1))
+    }
 }

@@ -20,6 +20,9 @@ object AppointmentRules {
         object Full : BookResult
         /** This donor already holds a booking on the slot. */
         object Duplicate : BookResult
+        /** The insert itself failed (returned no row id), so nothing was
+         *  written and booked was not incremented. */
+        object Failed : BookResult
     }
 
     /**
@@ -30,4 +33,13 @@ object AppointmentRules {
         if (alreadyBooked) BookResult.Duplicate
         else if (isFull(capacity, booked)) BookResult.Full
         else BookResult.Ok
+
+    /**
+     * The result once the insert statement has run. SQLiteDatabase.insert
+     * returns the new row id on success and -1 when the insert failed (for
+     * example the UNIQUE(slot_id, donor_id) constraint, or a storage error).
+     * Only a real row id lets the caller increment booked.
+     */
+    fun resultForInsert(rowId: Long): BookResult =
+        if (rowId == -1L) BookResult.Failed else BookResult.Ok
 }

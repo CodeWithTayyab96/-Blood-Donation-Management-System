@@ -1379,30 +1379,43 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_V
     }
 
     /**
-     * Books a slot inside a transaction that re-checks capacity after the row is
-     * read, so two donors racing the same last seat cannot both succeed. The
-     * returned [AppointmentRules.BookResult] is exactly what the UI consults, so
-     * the message and the database can never disagree.
+     * Books a slot inside ONE transaction: the slot read, the duplicate check,
+     * the insert and the booked increment are atomic, so two calls racing the
+     * same last seat (the background pool has several threads) cannot both
+     * succeed, duplicate a booking or overcount booked.
+     *
+     * The returned [AppointmentRules.BookResult] is exactly what the UI
+     * consults: Ok only after the booking row really landed (and only then is
+     * booked incremented), Duplicate when this donor already holds a booking
+     * (even if the slot is also full), Full when there is no capacity or the
+     * slot is gone, and Failed when the insert returned no row id — in which
+     * case the transaction is rolled back and booked is left untouched.
      */
     fun bookSlot(slotId: Long, donorId: Long, createdAt: String): AppointmentRules.BookResult {
         val db = writableDatabase
-        if (hasBooking(slotId, donorId)) return AppointmentRules.BookResult.Duplicate
         db.beginTransaction()
         return try {
             val slot = getSlot(slotId) ?: return AppointmentRules.BookResult.Full
-            val decision = AppointmentRules.evaluate(slot.capacity, slot.booked, alreadyBooked = false)
+            val alreadyBooked = hasBooking(slotId, donorId)
+            val decision = AppointmentRules.evaluate(slot.capacity, slot.booked, alreadyBooked)
             if (decision == AppointmentRules.BookResult.Ok) {
                 val b = ContentValues().apply {
                     put("slot_id", slotId); put("donor_id", donorId); put("created_at", createdAt)
                 }
-                db.insert("appointment_bookings", null, b)
-                db.execSQL(
-                    "UPDATE appointment_slots SET booked = booked + 1 WHERE id = ?",
-                    arrayOf(slotId.toString())
+                val inserted = AppointmentRules.resultForInsert(
+                    db.insert("appointment_bookings", null, b)
                 )
-                db.setTransactionSuccessful()
+                if (inserted == AppointmentRules.BookResult.Ok) {
+                    db.execSQL(
+                        "UPDATE appointment_slots SET booked = booked + 1 WHERE id = ?",
+                        arrayOf(slotId.toString())
+                    )
+                    db.setTransactionSuccessful()
+                }
+                inserted
+            } else {
+                decision
             }
-            decision
         } finally {
             db.endTransaction()
         }

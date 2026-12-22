@@ -266,6 +266,7 @@
     <string name="slot_book_ok">Slot booked.</string>
     <string name="slot_book_full">Sorry, that slot is full.</string>
     <string name="slot_book_dup">You have already booked this slot.</string>
+    <string name="slot_book_failed">Could not save the booking on this phone. Please try again.</string>
     <string name="slot_book_phone_only">Slot booked on this phone (not synced to Supabase).</string>
 
     <!-- Phase 3: donor verification -->
