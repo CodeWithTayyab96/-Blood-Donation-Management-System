@@ -26,6 +26,7 @@
 // stale). That is why the README says delivery is approximate in every mode.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { timingSafeEqual } from "node:crypto";
 
 const MAX_URGENT_RECIPIENTS = 300;
 
@@ -356,11 +357,29 @@ function getServiceAccount(): Promise<ServiceAccount> {
   return serviceAccount;
 }
 
+/**
+ * Constant-time comparison of the webhook bearer secret.
+ *
+ * `===` stops at the first differing byte, so response timing can leak how
+ * much of a guessed secret was right. `timingSafeEqual` (Node's crypto, built
+ * into the Deno runtime Supabase Edge Functions run on) compares every byte of
+ * two equal-length buffers. The length check before it only compares sizes —
+ * it never looks at the contents — and it keeps `timingSafeEqual` from
+ * throwing, which it does when the buffers differ in length.
+ */
+function secretMatches(presented: string, expected: string): boolean {
+  const encoder = new TextEncoder();
+  const a = encoder.encode(presented);
+  const b = encoder.encode(expected);
+  if (a.byteLength !== b.byteLength) return false;
+  return timingSafeEqual(a, b);
+}
+
 Deno.serve(async (req) => {
   // Only these database triggers may talk to us — Bearer PUSH_WEBHOOK_SECRET.
   const presented = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
   const expected = Deno.env.get("PUSH_WEBHOOK_SECRET") ?? "";
-  if (expected === "" || presented !== expected) {
+  if (expected === "" || !secretMatches(presented, expected)) {
     return badRequest(403, "forbidden");
   }
 

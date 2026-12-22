@@ -108,6 +108,7 @@ class SlotListActivity : AppCompatActivity() {
             AppointmentRules.BookResult.Ok -> R.string.slot_book_phone_only
             AppointmentRules.BookResult.Full -> R.string.slot_book_full
             AppointmentRules.BookResult.Duplicate -> R.string.slot_book_dup
+            AppointmentRules.BookResult.Failed -> R.string.slot_book_failed
         }
         android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_LONG).show()
         render()

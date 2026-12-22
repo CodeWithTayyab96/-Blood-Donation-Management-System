@@ -4,10 +4,10 @@
   values/themes.xml: the background, surface and bar colours there point at
   @color names, which resolve to the dark values in values-night/colors.xml
   on their own. The one thing that must change is the navigation bar: it is
-  dark at night, so its icons must be light.
+  dark at night, so its icons must be light. That attribute requires API 27,
+  so it lives in values-night-v27/themes.xml; this base night style keeps the
+  same name and parent with no items for API 26.
 -->
 <resources>
-    <style name="Theme.BloodDonation" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="android:windowLightNavigationBar">false</item>
-    </style>
+    <style name="Theme.BloodDonation" parent="Theme.MaterialComponents.DayNight.DarkActionBar" />
 </resources>

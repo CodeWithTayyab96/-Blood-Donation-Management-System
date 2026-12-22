@@ -108,7 +108,6 @@
     <string name="hint_login_username">Email or username *</string>
     <string name="hint_login_password">Password *</string>
     <string name="safety_ask_donate_note">Only your question is sent. No personal data (name, donation history, blood group) is included or stored.</string>
-    <string name="hint_login_password_comment">Keyboard-worker artifact placeholder.</string>
     <!-- Settings sub-labels -->
     <string name="settings_notifications_heading">Notifications</string>
     <string name="settings_connection_heading">Connection</string>
@@ -267,6 +266,7 @@
     <string name="slot_book_ok">Slot booked.</string>
     <string name="slot_book_full">Sorry, that slot is full.</string>
     <string name="slot_book_dup">You have already booked this slot.</string>
+    <string name="slot_book_failed">Could not save the booking on this phone. Please try again.</string>
     <string name="slot_book_phone_only">Slot booked on this phone (not synced to Supabase).</string>
 
     <!-- Phase 3: donor verification -->
