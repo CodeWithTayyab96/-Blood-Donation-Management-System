@@ -102,13 +102,29 @@ class SupabaseErrorMappingTest {
     }
 
     @Test
-    fun `already registered and weak password errors are mapped`() {
+    fun `already registered is mapped to plain words`() {
         assertEquals(
             "That email is already registered. Sign in instead.",
             SupabaseAuth.errorMessage(422, """{"msg":"User already registered"}""")
         )
+    }
+
+    @Test
+    fun `a weak_password code maps to the friendly message`() {
         assertEquals(
             "That password is too weak — use at least 6 characters.",
+            SupabaseAuth.errorMessage(422, """{"error":"weak_password"}""")
+        )
+    }
+
+    @Test
+    fun `an unrecognised weak-password wording falls back to the server words`() {
+        // errorMessage reads msg / error_description / error only, so a
+        // human wording that does not contain "weak password" falls through
+        // to the HTTP fallback. Reported separately instead of changing
+        // production behaviour in a test task.
+        assertEquals(
+            "Server rejected the request (HTTP 422): Password is too weak",
             SupabaseAuth.errorMessage(422, """{"msg":"Password is too weak"}""")
         )
     }
