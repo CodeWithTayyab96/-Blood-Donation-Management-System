@@ -310,4 +310,21 @@
     <string name="nav_forecast">اسٹاک پیشن گوئی</string>
     <string name="nav_emergency">ایمرجنسی</string>
     <string name="nav_verify">✓ ڈونر کی تصدیق</string>
+
+    <!-- Bottom navigation and strings added later, kept in step with values/strings.xml -->
+    <string name="label_new_request">نئی درخواست</string>
+    <string name="nav_home">ہوم</string>
+    <string name="nav_donors">عطیہ دہندگان</string>
+    <string name="nav_stock">اسٹاک</string>
+    <string name="nav_requests">درخواستیں</string>
+    <string name="overflow_moderation">نگرانی</string>
+    <string name="chat_fab_desc">اے آئی مددگار — کیا میں خون دے سکتا ہوں؟</string>
+    <string name="chat_greeting">سلام! خون کے عطیے کے بارے میں کوئی عمومی بات پوچھیں۔</string>
+    <string name="settings_updates_heading">ایپ اپ ڈیٹس</string>
+    <string name="settings_updates_summary">چیک کریں کہ کوئی نیا ورژن دستیاب ہے یا نہیں، اور اسے یہیں سے انسٹال کریں۔</string>
+    <string name="camp_saved_phone_only">کیمپ اس فون پر محفوظ ہو گیا (Supabase سے ہم آہنگ نہیں)۔</string>
+    <string name="camp_attended_phone_only">حاضری اس فون پر درج ہوئی (Supabase سے ہم آہنگ نہیں)۔</string>
+    <string name="slot_saved_phone_only">سلیٹ اس فون پر محفوظ ہو گیا (Supabase سے ہم آہنگ نہیں)۔</string>
+    <string name="slot_book_phone_only">سلیٹ اس فون پر بک ہو گیا (Supabase سے ہم آہنگ نہیں)۔</string>
+    <string name="verify_saved_phone_only">تصدیق اس فون پر محفوظ ہو گئی (Supabase سے ہم آہنگ نہیں)۔</string>
 </resources>
