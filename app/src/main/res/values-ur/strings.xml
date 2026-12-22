@@ -12,15 +12,11 @@
     <string name="label_sign_in_subtitle">جاری رکھنے کے لیے سائن ان کریں</string>
     <string name="label_register_donor">عطیہ دہندہ کے طور پر رجسٹر ہوں</string>
     <string name="label_forgot_password">پاس ورڈ بھول گئے؟</string>
-    <string name="label_send_code">مجھے کوڈ بھیجیں</string>
-    <string name="label_set_password">نیا پاس ورڈ سیٹ کریں</string>
-    <string name="label_resend_code">کوڈ دوبارہ بھیجیں</string>
     <string name="label_my_requests">میری درخواستیں</string>
     <string name="label_browse_requests">درخواستیں اور پیشکشیں دیکھیں</string>
     <string name="label_settings">ترتیبات</string>
     <string name="label_log_out">لاگ آؤٹ</string>
     <string name="label_delete_account">میرا اکاؤنٹ حذف کریں</string>
-    <string name="label_keep_account">میرا اکاؤنٹ رکھیں</string>
     <string name="label_report_request">اس درخواست کی اطلاع دیں</string>
     <string name="label_fulfill_stock">اسٹاک سے پوری کریں</string>
     <string name="label_i_can_donate">میں خون دے سکتا ہوں</string>
@@ -32,7 +28,6 @@
     <string name="label_save_donor">عطیہ دہندہ محفوظ کریں</string>
     <string name="label_save_request">درخواست محفوظ کریں</string>
     <string name="label_post_request">درخواست شائع کریں</string>
-    <string name="label_browse">دیکھیں</string>
     <string name="label_need_blood">مجھے خون چاہیے — درخواست دیں</string>
     <string name="label_my_profile">میری پروفائل</string>
     <string name="label_user_settings">ترتیبات</string>
@@ -40,53 +35,22 @@
     <string name="label_open_android_notification_settings">اینڈرائیڈ نوٹیفکیشن ترتیبات کھولیں</string>
     <string name="label_run_connection_check">کنکشن چیک چلائیں</string>
     <string name="label_check_for_updates">اپ ڈیٹس چیک کریں</string>
-    <string name="label_download_install">ڈاؤن لوڈ اور انسٹال کریں</string>
-    <string name="label_later">بعد میں</string>
-    <string name="label_cancel">منسوخ کریں</string>
-    <string name="label_delete">حذف کریں</string>
-    <string name="label_close">بند کریں</string>
-    <string name="label_back_to_login">سائن ان پر واپس جائیں</string>
-    <string name="label_no">نہیں</string>
-    <string name="label_yes">ہاں</string>
-    <string name="label_ok">ٹھیک ہے</string>
-    <string name="label_retry">دوبارہ کوشش کریں</string>
     <string name="label_i_want_to_donate">میں خون دینا چاہتا ہوں</string>
-    <string name="label_ai_helper">کیا میں خون دے سکتا ہوں؟ (اے آئی مددگار)</string>
-    <string name="label_ai_helper_home">کیا میں خون دے سکتا ہوں؟ (اے آئی مددگار)</string>
     <string name="label_tip_switch">روزانہ عطیہ ٹپ</string>
-    <string name="label_btn_check_requests_debug">درخواستیں ابھی چیک کریں (صرف ڈیبگ)</string>
-    <string name="label_send_verification">تصدیق بھیجیں</string>
-    <string name="label_verify_code">کوڈ کی تصدیق کریں</string>
-    <string name="label_monitor">نگرانی</string>
     <string name="label_add_donor">عطیہ دہندہ شامل کریں</string>
-    <string name="label_add_request">درخواست شامل کریں</string>
 
     <string name="safety_request_detail">حفاظت: یہ ایپ بلڈ گروپ، شناخت یا صحت کی تصدیق نہیں کر سکتی۔ یہاں سب کچھ خود بتایا گیا ہے۔ خون کے لیے کبھی پیسے نہ دیں اور صرف ہسپتال یا رجسٹرڈ بلڈ بینک میں ملیں۔</string>
     <string name="hint_register_phone">فون نمبر *</string>
     <string name="safety_ask_donate_top">صرف عمومی معلومات — طبی مشورہ نہیں۔ ہر بلڈ بینک کے اپنے اصول ہیں اور صرف ان کی صحت کی جانچ فیصلہ کر سکتی ہے۔ یہاں اپنا فون نمبر یا مریض کے نام جیسی ذاتی معلومات نہ بھیجیں۔</string>
     <string name="safety_ask_donate_bottom">عطیہ صرف لائسنس یافتہ بلڈ بینک یا ہسپتال میں ہونا چاہیے۔ اس فون سے کوئی ذاتی معلومات نہیں جاتی — ایپ آپ کا نام، فون نمبر، مریض کے نام یا عطیہ کی تاریخ نہیں بھیجتی، اور اے آئی کا جواب صرف عمومی معلومات ہے۔</string>
     <string name="safety_create_request">درخواستیں سائن ان عطیہ دہندگان کے لیے عوامی ہیں۔ آپ کا رابطہ نمبر انہیں دکھایا جاتا ہے تاکہ وہ آپ سے رابطہ کر سکیں۔ صرف وہی شیئر کریں جس سے آپ مطمئن ہوں۔</string>
-    <string name="safety_profile_availability">دستیاب عطیہ دہندگان قریبی درخواستوں پر مدد کی پیشکش کر سکتے ہیں۔ آپ کا فون نمبر درخواست دہندہ کو صرف دونوں کی قبولیت کے بعد دیا جاتا ہے۔</string>
     <string name="safety_login_subtitle">اپنے اکاؤنٹ کے ای میل اور پاس ورڈ سے سائن ان کریں۔ اب کوئی آف لائن ڈیمو لاگ ان نہیں ہے۔</string>
     <string name="safety_login_secondary">مینیجر تمام عطیہ دہندگان، اسٹاک اور درخواستوں کا انتظام کر سکتے ہیں۔ عطیہ دہندگان سب دیکھ سکتے ہیں مگر صرف اپنی پروفائل اور عطیات تبدیل کر سکتے ہیں۔</string>
 
-    <string name="hint_et_confirm_delete">DELETE</string>
-    <string name="hint_forgot_password_status">اپنے اکاؤنٹ کا ای میل درج کریں، ہم آپ کو 6 ہندسوں کا کوڈ بھیجیں گے۔</string>
-    <string name="hint_forgot_password_step2">کوڈ ابھی بھیجی گئی ای میل میں ہے۔ یہ چھ ہندسوں کا ہے اور اس کی میعاد ختم ہوتی ہے۔</string>
-    <string name="hint_stock_heading">ہر بلڈ گروپ کے دستیاب یونٹ</string>
     <string name="hint_compatible_donors">ہم آہنگ عطیہ دہندگان</string>
     <string name="hint_donation_history">عطیہ کی تاریخ</string>
     <string name="hint_no_history">ابھی تک کوئی عطیہ درج نہیں ہوا۔</string>
-    <string name="hint_no_history_short">ابھی تک کوئی عطیہ نہیں۔</string>
-    <string name="hint_reports_heading">اطلاعات</string>
     <string name="hint_offers_header">مدد کی پیشکشیں</string>
-    <string name="hint_no_reports">کوئی اطلاع نہیں۔</string>
-    <string name="hint_no_reports_short">کوئی اطلاع نہیں۔</string>
-    <string name="hint_no_offers">کوئی پیشکش نہیں۔</string>
-    <string name="hint_no_offers_short">کوئی پیشکش نہیں۔</string>
-    <string name="hint_search_donors">نام یا شہر سے تلاش کریں</string>
-    <string name="hint_no_donors">کوئی عطیہ دہندہ نہیں ملا۔</string>
-    <string name="hint_no_requests">ابھی تک کوئی درخواست نہیں۔</string>
     <string name="hint_register_heading">اپنا عطیہ دہندہ اکاؤنٹ بنائیں</string>
     <string name="hint_register_name">پورا نام *</string>
     <string name="hint_register_email">ای میل *</string>
@@ -110,7 +74,6 @@
     <string name="settings_delete_summary">آپ کی پروفائل، رابطہ نمبر، پیشکشیں اور کھلی درخواستیں حذف ہو جائیں گی اور اکاؤنٹ بند ہو جائے گا۔ یہ واپس نہیں ہو سکتا۔</string>
 
     <string name="fact_today">آج</string>
-    <string name="fact_card_title">کیا آپ جانتے ہیں؟</string>
 
     <!-- Phase 1: contact actions (Call / WhatsApp) -->
     <string name="label_call">کال کریں</string>
@@ -282,7 +245,6 @@
 
     <!-- Phase 3: offline emergency mode -->
     <string name="title_emergency">ایمرجنسی</string>
-    <string name="emergency_cached_note">اس فون پر محفوظ سب سے ہنگامی حالیہ درخواستیں دکھا رہا ہے۔</string>
     <string name="emergency_empty">اس فون پر کوئی کیش درخواست نہیں۔</string>
     <string name="emergency_recent_title">حالیہ ہنگامی درخواستیں</string>
     <string name="emergency_compose_title">درخواست لکھیں (آف لائن قطار میں)</string>
@@ -290,7 +252,6 @@
     <string name="emergency_status_online">آپ آن لائن ہیں۔ نئی درخواستیں فوراً بھیج دی جائیں گی۔</string>
     <string name="emergency_status_offline">آپ آف لائن ہیں۔ درخواستیں اس فون پر محفوظ ہو جائیں گی اور آن لائن آتے ہی بھیج دی جائیں گی۔</string>
     <string name="emergency_status_checking">کنکشن چیک کیا جا رہا ہے…</string>
-    <string name="emergency_bg_hint">بلڈ گروپ *</string>
     <string name="emergency_units_hint">یونٹس *</string>
     <string name="emergency_city_hint">شہر *</string>
     <string name="emergency_hospital_hint">ہسپتال *</string>

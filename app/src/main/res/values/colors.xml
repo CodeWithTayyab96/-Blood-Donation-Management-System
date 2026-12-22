@@ -15,8 +15,6 @@
     <color name="warm_background">#FFF8F5</color>
     <color name="warm_surface">#FFFFFF</color>
     <color name="surface_container">#FDEAE0</color>
-    <color name="surface_container_low">#FFF1EA</color>
-    <color name="surface_container_high">#F7E4DB</color>
 
     <!-- Text -->
     <color name="on_surface">#231A14</color>
@@ -25,7 +23,6 @@
 
     <!-- Lines and outlines -->
     <color name="card_border">#F4ECE6</color>
-    <color name="outline">#906F6E</color>
     <color name="outline_variant">#E5BDBB</color>
 
     <!-- Rose tint (secondary surfaces, badges, icon tiles) -->
@@ -47,20 +44,11 @@
 
     <!-- Error -->
     <color name="error">#BA1A1A</color>
-    <color name="error_container">#FFDAD6</color>
 
     <!-- Secondary (warm grey) -->
-    <color name="secondary_grey">#675C5C</color>
 
     <!-- Legacy aliases (kept so old references keep working) -->
-    <color name="blood_red">@color/brand_primary_container</color>
-    <color name="blood_red_dark">@color/brand_primary</color>
-    <color name="blood_red_light">@color/rose_tint</color>
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-    <color name="grey_text">@color/text_secondary</color>
-    <color name="green_ok">@color/status_green</color>
-    <color name="orange_warn">@color/status_amber</color>
 
     <!-- Latest-only role names, kept as aliases on the new palette so
          existing layouts and Kotlin keep resolving (v1.20 used these). -->

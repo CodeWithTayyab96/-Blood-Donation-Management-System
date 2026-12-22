@@ -18,8 +18,6 @@
     <color name="warm_background">#17100D</color>
     <color name="warm_surface">#241A15</color>
     <color name="surface_container">#2E211A</color>
-    <color name="surface_container_low">#201613</color>
-    <color name="surface_container_high">#382820</color>
 
     <!-- Text: warm off-white on the dark canvas. -->
     <color name="on_surface">#F2E8E2</color>
@@ -28,7 +26,6 @@
 
     <!-- Lines and outlines -->
     <color name="card_border">#3A2C25</color>
-    <color name="outline">#9C8280</color>
     <color name="outline_variant">#4A3532</color>
 
     <!-- Rose tint (secondary surfaces, badges, icon tiles) -->
@@ -50,11 +47,8 @@
 
     <!-- Error -->
     <color name="error">#FF8A80</color>
-    <color name="error_container">#3A1512</color>
 
     <!-- Secondary (warm grey) -->
-    <color name="secondary_grey">#A89A97</color>
 
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
 </resources>
