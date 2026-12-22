@@ -141,4 +141,8 @@ dependencies {
 
     // Local JVM unit tests (app/src/test). No Android runtime needed.
     testImplementation("junit:junit:4.13.2")
+    // android.jar on the unit-test classpath stubs org.json, so the
+    // SupabaseClient JSON row parsers can only be tested against the real
+    // reference implementation. Test-only; the app still uses the platform copy.
+    testImplementation("org.json:json:20240303")
 }

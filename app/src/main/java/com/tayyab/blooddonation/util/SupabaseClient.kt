@@ -874,7 +874,9 @@ object SupabaseClient {
     private const val MOVEMENT_COLUMNS =
         "id,blood_group,delta,reason,date,created_at"
 
-    private fun campFromJson(obj: JSONObject): Camp = Camp(
+    // These six row mappers are internal (not private) so the pure-JVM unit
+    // tests can pin down their null/missing-field defaults without a network call.
+    internal fun campFromJson(obj: JSONObject): Camp = Camp(
         id = obj.optLong("id", 0),
         name = obj.optString("name", ""),
         location = obj.optString("location", ""),
@@ -883,14 +885,14 @@ object SupabaseClient {
         organizer = obj.optString("organizer", "")
     )
 
-    private fun attendanceFromJson(obj: JSONObject): CampAttendance = CampAttendance(
+    internal fun attendanceFromJson(obj: JSONObject): CampAttendance = CampAttendance(
         id = obj.optLong("id", 0),
         campId = obj.optLong("camp_id", 0),
         donorId = obj.optLong("donor_id", 0),
         attendedAt = if (obj.isNull("attended_at")) "" else obj.optString("attended_at", "")
     )
 
-    private fun slotFromJson(obj: JSONObject): AppointmentSlot = AppointmentSlot(
+    internal fun slotFromJson(obj: JSONObject): AppointmentSlot = AppointmentSlot(
         id = obj.optLong("id", 0),
         slotTime = if (obj.isNull("slot_time")) "" else obj.optString("slot_time", ""),
         capacity = obj.optInt("capacity", 0),
@@ -898,14 +900,14 @@ object SupabaseClient {
         note = obj.optString("note", "")
     )
 
-    private fun bookingFromJson(obj: JSONObject): AppointmentBooking = AppointmentBooking(
+    internal fun bookingFromJson(obj: JSONObject): AppointmentBooking = AppointmentBooking(
         id = obj.optLong("id", 0),
         slotId = obj.optLong("slot_id", 0),
         donorId = obj.optLong("donor_id", 0),
         createdAt = if (obj.isNull("created_at")) "" else obj.optString("created_at", "")
     )
 
-    private fun verificationFromJson(obj: JSONObject): Verification = Verification(
+    internal fun verificationFromJson(obj: JSONObject): Verification = Verification(
         id = obj.optLong("id", 0),
         donorId = obj.optLong("donor_id", 0),
         status = obj.optString("status", ""),
@@ -914,7 +916,7 @@ object SupabaseClient {
         note = obj.optString("note", "")
     )
 
-    private fun movementFromJson(obj: JSONObject): Movement = Movement(
+    internal fun movementFromJson(obj: JSONObject): Movement = Movement(
         id = obj.optLong("id", 0),
         bloodGroup = obj.optString("blood_group", ""),
         delta = obj.optInt("delta", 0),
